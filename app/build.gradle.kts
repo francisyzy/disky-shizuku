@@ -11,7 +11,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "de.felixnuesse.disky.shizuku"
+        applicationId = "com.francisyzy.diskyshizuku"
         minSdk = 30
         targetSdk = 36
         versionCode = 15

@@ -1,3 +1,8 @@
+> **disky shizuku** is a fork of [disky](https://github.com/newhinton/disky) by Felix Nüsse (GPLv3).
+> It adds an optional [Shizuku](https://shizuku.rikka.app/) deep scan: see, delete and copy out files in
+> `Android/data` and `Android/obb`, which Android 11+ hides from normal apps. App ID: `com.francisyzy.diskyshizuku`.
+> Limitation: each app's private storage (`/data/data/<app>`) still shows only as a total; only root can look inside.
+
 <div align="center">
 <p><img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" width="100"></p>
 

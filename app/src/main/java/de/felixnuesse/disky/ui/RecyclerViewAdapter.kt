@@ -269,6 +269,8 @@ class RecyclerViewAdapter(private var mContext: Context, private val folders: Li
 
         fun setMenu(menu: Int, leaf: StorageLeaf?) {
             leaf.let{leafItem = it}
+            // Files/leaves do nothing on a short tap, so a short tap opens the menu too.
+            binding.root.setOnClickListener { v -> v.performLongClick() }
             binding.root.setOnLongClickListener {
                 if(leafItem == null) {
                     return@setOnLongClickListener true
