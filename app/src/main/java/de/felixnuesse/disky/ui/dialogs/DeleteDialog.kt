@@ -8,6 +8,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import de.felixnuesse.disky.R
 import de.felixnuesse.disky.background.ScanService
 import de.felixnuesse.disky.extensions.tag
+import de.felixnuesse.disky.scanner.ShizukuDeepScan
+import android.widget.Toast
 import java.io.File
 
 class DeleteDialog(private var mContext: Context, private var file: File) {
@@ -25,7 +27,12 @@ class DeleteDialog(private var mContext: Context, private var file: File) {
                 R.string.yes_delete
             ) { dialog, which ->
                 try {
-                    if(file.isDirectory) {
+                    if(ShizukuDeepScan.handles(file.absolutePath)) {
+                        // Android/data and Android/obb: only the shell user (via Shizuku) can delete
+                        if(!ShizukuDeepScan.delete(file.absolutePath)) {
+                            Toast.makeText(mContext, "Delete failed: is Shizuku running?", Toast.LENGTH_LONG).show()
+                        }
+                    } else if(file.isDirectory) {
                         file.deleteRecursively()
                     } else {
                         file.delete()

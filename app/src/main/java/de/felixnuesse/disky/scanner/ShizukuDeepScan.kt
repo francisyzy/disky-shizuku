@@ -71,6 +71,26 @@ object ShizukuDeepScan {
         return perPackage
     }
 
+    /**
+     * True if [path] is strictly inside an app folder in Android/data or Android/obb, i.e. a
+     * place the app itself can't touch but the shell user can. Never the Android/data root.
+     */
+    fun handles(path: String): Boolean {
+        val storageRoot = Environment.getExternalStorageDirectory().absolutePath.trimEnd('/')
+        return TARGETS.any { path.startsWith("$storageRoot/$it/") } && !path.contains("/../")
+    }
+
+    /** Deletes [path] (file or folder) as the shell user. Returns true on success. */
+    fun delete(path: String): Boolean {
+        if (!isReady() || !handles(path)) return false
+        return try {
+            newProcess(arrayOf("rm", "-rf", "--", path)).waitFor() == 0
+        } catch (e: Exception) {
+            Timber.tag(tag()).e(e, "Shizuku delete of $path failed")
+            false
+        }
+    }
+
     private fun branchAt(start: StoragePrototype, names: List<String>): StoragePrototype {
         var node = start
         for (n in names) {
