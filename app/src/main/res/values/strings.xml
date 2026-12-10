@@ -105,4 +105,11 @@
     <string name="icon_warning_content_description">Warning Icon in red, Circle with an Exclamation Mark</string>
     <string name="warning_storage_permission_missing">Warning! We do not have access to scan all your files! This will create nonsense-results!</string>
     <string name="warning_appusage_permission_missing">Warning! We are not allowed to scan your apps. Apps will now be counted as system usage!</string>
+    <string name="contextmenu_copy_downloads">Copy to Downloads</string>
+    <string name="copy_started">Copying to Download/disky…</string>
+    <string name="copy_done">Copied to Download/disky</string>
+    <string name="copy_failed">Copy failed. Is Shizuku running?</string>
+    <string name="help_app_data">App data</string>
+    <string name="help_app_data_description">This is the app\'s private storage (/data/data/…), for example offline downloads or databases. Android lets only the app itself (or root) look inside, so disky can show the total but not the files, even with Shizuku.\n\nTo free it, delete things inside the app, or clear the app\'s data in Android settings (this resets the app).\n\nFiles in Android/data and Android/obb are different: with Shizuku, disky shows them in the folder tree and can delete them or copy them to Downloads.</string>
+    <string name="faq_label_appdata">Why can\'t I see what is inside an app\'s \"data\"?</string>
 </resources>

@@ -21,4 +21,10 @@
         android:layout_height="wrap_content"
         android:icon="@drawable/icon_delete"
         android:title="@string/contextmenu_delete" />
+
+    <item
+        android:id="@+id/action_file_copy_downloads"
+        android:icon="@drawable/icon_copy"
+        android:title="@string/contextmenu_copy_downloads"
+        android:visible="false" />
 </menu>

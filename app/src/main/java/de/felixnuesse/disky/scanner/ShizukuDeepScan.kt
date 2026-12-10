@@ -1,6 +1,11 @@
 package de.felixnuesse.disky.scanner
 
+import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Handler
+import android.os.Looper
+import android.widget.Toast
+import de.felixnuesse.disky.R
 import android.net.Uri
 import android.os.Environment
 import de.felixnuesse.disky.extensions.tag
@@ -89,6 +94,27 @@ object ShizukuDeepScan {
             Timber.tag(tag()).e(e, "Shizuku delete of $path failed")
             false
         }
+    }
+
+    fun canCopy(path: String): Boolean = handles(path) && isReady()
+
+    /** Copies [path] (file or folder) to Download/disky as the shell user, off the main thread. */
+    fun copyToDownloads(context: Context, path: String) {
+        val app = context.applicationContext
+        val main = Handler(Looper.getMainLooper())
+        val dest = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).absolutePath + "/disky"
+        Toast.makeText(app, R.string.copy_started, Toast.LENGTH_SHORT).show()
+        Thread {
+            val ok = handles(path) && isReady() && try {
+                newProcess(arrayOf("sh", "-c", "mkdir -p \"$2\" && cp -r -- \"$1\" \"$2/\"", "sh", path, dest)).waitFor() == 0
+            } catch (e: Exception) {
+                Timber.tag(tag()).e(e, "Shizuku copy of $path failed")
+                false
+            }
+            main.post {
+                Toast.makeText(app, if (ok) R.string.copy_done else R.string.copy_failed, Toast.LENGTH_LONG).show()
+            }
+        }.start()
     }
 
     private fun branchAt(start: StoragePrototype, names: List<String>): StoragePrototype {

@@ -1,5 +1,6 @@
 package de.felixnuesse.disky.ui
 
+import de.felixnuesse.disky.scanner.ShizukuDeepScan
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -130,6 +131,7 @@ class RecyclerViewAdapter(private var mContext: Context, private val folders: Li
                             setImage(R.drawable.icon_cache)
                         }
                         StorageType.APP_DATA -> {
+                            setMenu(R.menu.context_appdata_menu, leaf)
                             setImage(R.drawable.icon_account)
                         }
                         StorageType.FILE -> {
@@ -204,6 +206,8 @@ class RecyclerViewAdapter(private var mContext: Context, private val folders: Li
                 popup.setOnMenuItemClickListener(this)
                 popup.menuInflater.inflate(menu, popup.menu)
                 popup.menu.findItem(R.id.action_folder_delete)?.setVisible(popupMenuEnableDeletion)
+                popup.menu.findItem(R.id.action_folder_copy_downloads)?.setVisible(
+                    ShizukuDeepScan.canCopy(leafFolder!!.getParentPath()))
                 popup.setForceShowIcon(true)
                 popup.show()
                 true
@@ -221,6 +225,10 @@ class RecyclerViewAdapter(private var mContext: Context, private val folders: Li
                     val explorerIntent = Intent(Intent.ACTION_VIEW)
                     explorerIntent.setDataAndType(uri, DocumentsContract.Document.MIME_TYPE_DIR)
                     binding.root.context.startActivity(explorerIntent)
+                    true
+                }
+                R.id.action_folder_copy_downloads -> {
+                    ShizukuDeepScan.copyToDownloads(mContext, leafFolder!!.getParentPath())
                     true
                 }
                 R.id.action_folder_delete -> {
@@ -270,6 +278,8 @@ class RecyclerViewAdapter(private var mContext: Context, private val folders: Li
                 popup.setOnMenuItemClickListener(this)
                 popup.menuInflater.inflate(menu, popup.menu)
                 popup.menu.findItem(R.id.action_file_delete)?.setVisible(popupMenuEnableDeletion)
+                popup.menu.findItem(R.id.action_file_copy_downloads)?.setVisible(
+                    ShizukuDeepScan.canCopy(leafItem!!.getParentPath()))
                 popup.setForceShowIcon(true)
                 popup.show()
                 true
@@ -304,6 +314,14 @@ class RecyclerViewAdapter(private var mContext: Context, private val folders: Li
                 }
                 R.id.action_file_delete -> {
                     DeleteDialog(mContext, File(leafItem!!.getParentPath())).askDelete()
+                    true
+                }
+                R.id.action_file_copy_downloads -> {
+                    ShizukuDeepScan.copyToDownloads(mContext, leafItem!!.getParentPath())
+                    true
+                }
+                R.id.action_appdata_help -> {
+                    HelpDialog(mContext).help(R.string.help_app_data, R.string.help_app_data_description)
                     true
                 }
                 R.id.action_os_help -> {
