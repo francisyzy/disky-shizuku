@@ -75,10 +75,10 @@ object ShizukuDeepScan {
         return node
     }
 
-    /** Runs `find <dir> -type f -exec stat` as shell and reports (size, path relative to dir). */
+    /** Runs `find | xargs stat` as shell (toybox `find -exec {} +` dies with E2BIG on big trees) and reports (size, path relative to dir). */
     private fun listFiles(dir: String, onFile: (Long, String) -> Unit) {
         val proc = newProcess(arrayOf("sh", "-c",
-            "cd \"$1\" && find . -type f -exec stat -c '%s %n' {} +", "sh", dir))
+            "cd \"$1\" && find . -type f -print0 2>/dev/null | xargs -0 -s 65536 stat -c '%s %n'", "sh", dir))
         proc.inputStream.bufferedReader().forEachLine { line ->
             val sp = line.indexOf(' ')
             if (sp <= 0) return@forEachLine
