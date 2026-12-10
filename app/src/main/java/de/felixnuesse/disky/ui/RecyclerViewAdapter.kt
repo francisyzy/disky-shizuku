@@ -55,6 +55,7 @@ class RecyclerViewAdapter(private var mContext: Context, private val folders: Li
             StorageType.APP_DATA,
             StorageType.APP_CACHE_EXTERNAL,
             StorageType.APP_CACHE,
+            StorageType.APP_EXTERNAL_FILES,
             StorageType.OS ->
                 LeafView(ItemLeafEntryBinding.inflate(LayoutInflater.from(parent.context), parent, false))
             StorageType.GO_BACK_UP ->
@@ -129,6 +130,12 @@ class RecyclerViewAdapter(private var mContext: Context, private val folders: Li
                         }
                         StorageType.APP_CACHE -> {
                             setImage(R.drawable.icon_cache)
+                        }
+                        StorageType.APP_EXTERNAL_FILES -> {
+                            // counts 0 towards totals, so show the real size from the leaf
+                            binding.size.text = readableFileSize(size)
+                            setMenu(R.menu.context_appexternal_menu, leaf)
+                            setImage(R.drawable.icon_folder)
                         }
                         StorageType.APP_DATA -> {
                             setMenu(R.menu.context_appdata_menu, leaf)
@@ -320,6 +327,10 @@ class RecyclerViewAdapter(private var mContext: Context, private val folders: Li
                 }
                 R.id.action_file_copy_downloads -> {
                     ShizukuDeepScan.copyToDownloads(mContext, leafItem!!.getParentPath())
+                    true
+                }
+                R.id.action_appexternal_help -> {
+                    HelpDialog(mContext).help(R.string.app_external_files, R.string.help_app_external_files_description)
                     true
                 }
                 R.id.action_appdata_help -> {

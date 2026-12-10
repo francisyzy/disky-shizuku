@@ -112,4 +112,6 @@
     <string name="help_app_data">App data</string>
     <string name="help_app_data_description">This is the app\'s private storage (/data/data/…), for example offline downloads or databases. Android lets only the app itself (or root) look inside, so disky can show the total but not the files, even with Shizuku.\n\nTo free it, delete things inside the app, or clear the app\'s data in Android settings (this resets the app).\n\nFiles in Android/data and Android/obb are different: with Shizuku, disky shows them in the folder tree and can delete them or copy them to Downloads.</string>
     <string name="faq_label_appdata">Why can\'t I see what is inside an app\'s \"data\"?</string>
+    <string name="app_external_files">Files in Android/data and obb</string>
+    <string name="help_app_external_files_description">This app also keeps files in Android/data/&lt;app&gt; and Android/obb/&lt;app&gt;. Android counts them in the app\'s size (that is why system settings shows a bigger number), but disky lists them in the folder tree under Android › data / obb, where you can open, copy or delete them.\n\nSo they are not added again here, to keep the totals right.</string>
 </resources>

@@ -115,7 +115,8 @@ class Scanner(private var mContext: Context, private var callback: ScannerCallba
         if (deepScanned.isEmpty()) return
         root.getChildren().filter { it.storageType == StorageType.APP_COLLECTION }.forEach { apps ->
             apps.getChildren().forEach { app ->
-                var toRemove = deepScanned[app.name] ?: return@forEach
+                val deep = deepScanned[app.name] ?: return@forEach
+                var toRemove = deep
                 app.getChildren().filterIsInstance<StorageLeaf>()
                     .filter { it.storageType == StorageType.APP_DATA }
                     .forEach {
@@ -123,9 +124,17 @@ class Scanner(private var mContext: Context, private var callback: ScannerCallba
                         it.size -= cut
                         toRemove -= cut
                     }
+                app.addChildren(StorageLeaf(
+                    mContext.getString(R.string.app_external_files), StorageType.APP_EXTERNAL_FILES, deep))
             }
         }
-        root.getCalculatedSize(true)
+        recalculate(root)
+    }
+
+    /** getCalculatedSize(true) only refreshes one level; refresh the whole tree bottom-up. */
+    private fun recalculate(node: StoragePrototype) {
+        node.getChildren().forEach { recalculate(it) }
+        node.getCalculatedSize(true)
     }
 
     private fun findStorageByNameOrUUID(name: String): StorageVolume {

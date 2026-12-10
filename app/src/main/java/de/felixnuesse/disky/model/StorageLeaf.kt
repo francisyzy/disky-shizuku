@@ -10,6 +10,6 @@ class StorageLeaf(
 ): StoragePrototype(leafname, leafStorageType) {
 
     override fun getCalculatedSize(forceRecalculation: Boolean): Long {
-        return size
+        return if (storageType == StorageType.APP_EXTERNAL_FILES) 0 else size
     }
 }

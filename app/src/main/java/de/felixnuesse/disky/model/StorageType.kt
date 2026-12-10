@@ -15,7 +15,10 @@ enum class StorageType {
     // this is a special item that allows the user interface to show a "no content"-row
     EMPTY,
     // this is a special item that allows the user interface to show a back button
-    GO_BACK_UP;
+    GO_BACK_UP,
+    // disky-shizuku: an app's files in Android/data + obb. Shown under the app for information, but
+    // counted in the Android folder, so it adds 0 to totals. Appended last: ordinals are view types.
+    APP_EXTERNAL_FILES;
 
     companion object {
         fun fromInt(value: Int): StorageType {
