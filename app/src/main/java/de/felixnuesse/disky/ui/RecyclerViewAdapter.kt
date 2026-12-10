@@ -136,6 +136,10 @@ class RecyclerViewAdapter(private var mContext: Context, private val folders: Li
                             binding.size.text = readableFileSize(size)
                             setMenu(R.menu.context_appexternal_menu, leaf)
                             setImage(R.drawable.icon_folder)
+                            // short tap jumps to Android/data/<pkg> (or obb) in the folder tree
+                            findExternalFolder(leaf)?.let { target ->
+                                binding.root.setOnClickListener { callback?.changeFolder(target) }
+                            }
                         }
                         StorageType.APP_DATA -> {
                             setMenu(R.menu.context_appdata_menu, leaf)
@@ -182,6 +186,18 @@ class RecyclerViewAdapter(private var mContext: Context, private val folders: Li
                 }
             }
         }
+    }
+
+    /** Finds Android/data/<pkg> (preferred) or Android/obb/<pkg> for an APP_EXTERNAL_FILES row. */
+    private fun findExternalFolder(leaf: StorageLeaf): StoragePrototype? {
+        val pkg = leaf.parent?.name ?: return null
+        var root: StoragePrototype = leaf
+        while (root.parent != null) root = root.parent!!
+        val android = root.getChildren().firstOrNull { it.name == "Android" } ?: return null
+        return listOf("data", "obb").mapNotNull { dir ->
+            android.getChildren().firstOrNull { it.name == dir }
+                ?.getChildren()?.firstOrNull { it.name == pkg && it !is StorageLeaf }
+        }.firstOrNull { it.getCalculatedSize() > 0 }
     }
 
     override fun getItemViewType(position: Int): Int {
