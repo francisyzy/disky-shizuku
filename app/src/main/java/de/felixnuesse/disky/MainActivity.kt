@@ -65,6 +65,14 @@ class MainActivity : AppCompatActivity(), ChangeFolderCallback, ScanCompleteCall
     private var currentElement: StoragePrototype? = null
 
     private lateinit var storageManager: StorageManager
+    private val shizukuListener = rikka.shizuku.Shizuku.OnBinderReceivedListener {
+        de.felixnuesse.disky.scanner.ShizukuDeepScan.requestIfNeeded()
+    }
+
+    override fun onDestroy() {
+        rikka.shizuku.Shizuku.removeBinderReceivedListener(shizukuListener)
+        super.onDestroy()
+    }
     private var selectedStorage = ""
 
     private var lastScanStarted = 0L
@@ -94,6 +102,7 @@ class MainActivity : AppCompatActivity(), ChangeFolderCallback, ScanCompleteCall
         }
 
         LoggingUtils().configure(applicationContext)
+        rikka.shizuku.Shizuku.addBinderReceivedListenerSticky(shizukuListener)
         updateWarningElements()
 
         storageManager = getSystemService(STORAGE_SERVICE) as StorageManager

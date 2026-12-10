@@ -11,7 +11,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "de.felixnuesse.disky"
+        applicationId = "de.felixnuesse.disky.shizuku"
         minSdk = 30
         targetSdk = 36
         versionCode = 15
@@ -38,7 +38,7 @@ android {
     applicationVariants.all{
         outputs.all {
             if(name.contains("release"))
-                (this as BaseVariantOutputImpl).outputFileName = "disky-release-v$versionName.apk"
+                (this as BaseVariantOutputImpl).outputFileName = "disky-shizuku-release-v$versionName.apk"
         }
     }
     compileOptions {
@@ -87,4 +87,8 @@ dependencies {
     // Logging
     implementation(libs.timber)
     implementation(libs.treessence)
+
+    // Shizuku: optional deep scan of Android/data and Android/obb
+    implementation("dev.rikka.shizuku:api:13.1.5")
+    implementation("dev.rikka.shizuku:provider:13.1.5")
 }

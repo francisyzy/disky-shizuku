@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">disky</string>
+    <string name="app_name" translatable="false">disky shizuku</string>
     <string name="apppackage_size_app" translatable="false">Apk</string>
     <string name="apppackage_size_data">Dữ liệu người dùng</string>
     <string name="apppackage_size_externalcache">Bộ đệm ngoài</string>
