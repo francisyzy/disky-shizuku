@@ -1,6 +1,7 @@
 package de.felixnuesse.disky.scanner
 
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Environment
 import de.felixnuesse.disky.extensions.tag
 import de.felixnuesse.disky.model.StorageBranch
@@ -9,6 +10,7 @@ import de.felixnuesse.disky.model.StoragePrototype
 import de.felixnuesse.disky.model.StorageType
 import rikka.shizuku.Shizuku
 import timber.log.Timber
+import java.io.File
 
 /**
  * Optional deep scan: Android 11+ hides other apps' Android/data and Android/obb even from
@@ -54,7 +56,10 @@ object ShizukuDeepScan {
                 listFiles(abs) { size, rel ->
                     val parts = rel.split('/')
                     val dir = branchAt(node, parts.dropLast(1))
-                    dir.addChildren(StorageLeaf(parts.last(), StorageType.FILE, size))
+                    val leaf = StorageLeaf(parts.last(), StorageType.FILE, size)
+                    // the UI builds a File from this URI for thumbnails; empty = crash
+                    leaf.uri = Uri.fromFile(File(abs, rel)).toString()
+                    dir.addChildren(leaf)
                     callback?.foundLeaf(size)
                     perPackage.merge(parts.first(), size, Long::plus)
                 }
