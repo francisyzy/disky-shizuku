@@ -29,7 +29,7 @@
     <string name="uicontext_folder_rootdir">Вы находитесь в корневой папке.</string>
     <string name="uicontext_folder_app">В настоящее время вы смотрите на %1$s. Она использует %2$s.</string>
     <string name="uicontext_folder_appcollection">Тут перечислены все ваши установленные приложения, всего их %1$d. Вместе они используют %2$s.</string>
-    <string name="uicontext_folder_folder">Вы выбирали папку %1$s. Её содержимое использует %2$s вашего хранилища.</string>
+    <string name="uicontext_folder_folder">Вы выбирали папку %1$s. Её содержимое использует %2$s вашего хранилища.\n%3$s</string>
     <string name="select_storage">Выберете хранилище</string>
     <string name="used">Использовано:</string>
     <string name="calculating">Подсчёт…</string>

@@ -33,7 +33,7 @@
     <string name="uicontext_folder_rootdir">当前为根目录。</string>
     <string name="uicontext_folder_app">现在显示的是 “%1$s”，它使用了 %2$s设备空间。</string>
     <string name="uicontext_folder_appcollection">这里列出了您安装的所有应用程序，共 %1$d 个，使用了 %2$s设备空间。</string>
-    <string name="uicontext_folder_folder">您选择了 “%1$s” 文件夹，它使用了 %2$s 设备空间。</string>
+    <string name="uicontext_folder_folder">您选择了 “%1$s” 文件夹，它使用了 %2$s 设备空间。\n%3$s</string>
     <string name="select_storage">选择设备</string>
     <string name="used">已使用:</string>
     <string name="calculating">正在计算…</string>

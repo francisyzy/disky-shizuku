@@ -36,7 +36,7 @@
     <string name="uicontext_folder_rootdir">Bạn đang ở trong thư mục gốc.</string>
     <string name="uicontext_folder_app">Hiện tại bạn đang xem %1$s. It uses %2$s.</string>
     <string name="uicontext_folder_appcollection">Điều này liệt kê tất cả các ứng dụng đã cài đặt của bạn, tổng cộng là %1$d. Chúng dùng %2$s.</string>
-    <string name="uicontext_folder_folder">Bạn chọn thư mục %1$s. Nội dung của nó sử dụng %2$s dung lượng lưu trữ của bạn.</string>
+    <string name="uicontext_folder_folder">Bạn chọn thư mục %1$s. Nội dung của nó sử dụng %2$s dung lượng lưu trữ của bạn.\n%3$s</string>
     <string name="select_storage">Chọn bộ nhớ</string>
     <string name="used">Đã dùng:</string>
     <string name="calculating">Đang tính…</string>

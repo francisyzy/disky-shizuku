@@ -36,7 +36,7 @@
     <string name="uicontext_folder_rootdir">أنت في الدليل الجذر.</string>
     <string name="uicontext_folder_app">حاليًا، أنت تنظر إلى %1$s. إنها تستخدم %2$s.</string>
     <string name="uicontext_folder_appcollection">هذه قائمة بجميع التطبيقات المثبتة لديك، بإجمالي %1$d. إنها تستخدم %2$s.</string>
-    <string name="uicontext_folder_folder">لقد اخترت مجلد %1$s. محتواه يستخدم %2$s من تخزينك.</string>
+    <string name="uicontext_folder_folder">لقد اخترت مجلد %1$s. محتواه يستخدم %2$s من تخزينك.\n%3$s</string>
     <string name="select_storage">اختر التخزين</string>
     <string name="used">المستخدم:</string>
     <string name="calculating">جارٍ الحساب…</string>
