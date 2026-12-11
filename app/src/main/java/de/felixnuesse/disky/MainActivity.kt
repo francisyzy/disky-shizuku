@@ -1,5 +1,6 @@
 package de.felixnuesse.disky
 
+import de.felixnuesse.disky.scanner.ShizukuDeepScan
 import android.animation.ObjectAnimator
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -289,6 +290,17 @@ class MainActivity : AppCompatActivity(), ChangeFolderCallback, ScanCompleteCall
             hasStorage = false
         }
 
+        binding.warningShizuku.visibility = if (ShizukuDeepScan.isReady()) View.GONE else View.VISIBLE
+        binding.warningbuttonShizuku.setOnClickListener {
+            if (ShizukuDeepScan.isRunning() && !rikka.shizuku.Shizuku.shouldShowRequestPermissionRationale()) {
+                ShizukuDeepScan.requestIfNeeded()
+            } else {
+                val launch = packageManager.getLaunchIntentForPackage("moe.shizuku.privileged.api")
+                startActivity(launch ?: android.content.Intent(android.content.Intent.ACTION_VIEW,
+                    android.net.Uri.parse("https://shizuku.rikka.app/download/")))
+            }
+        }
+
         binding.warningbuttonFixAppPermissions.setOnClickListener {
             // this is broken. It does not properly direct the user to a working
             // screen. The screen that opens does not do anything
@@ -495,7 +507,10 @@ class MainActivity : AppCompatActivity(), ChangeFolderCallback, ScanCompleteCall
                 getString(
                     R.string.uicontext_folder_folder,
                     currentRoot.name,
-                    readableFileSize(currentRoot.getCalculatedSize())
+                    readableFileSize(currentRoot.getCalculatedSize()),
+                    // show where we are, e.g. after jumping from an app to Android/data/<pkg>
+                    currentRoot.getParentPath().replace(
+                        android.os.Environment.getExternalStorageDirectory().absolutePath, "Internal storage")
                 ),
                 binding.infoText
             )

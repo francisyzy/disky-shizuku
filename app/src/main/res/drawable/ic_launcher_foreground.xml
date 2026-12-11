@@ -16,4 +16,13 @@
         android:pathData="M760,480Q760,388 707,314.5Q654,241 568,213Q550,207 538.5,190.5Q527,174 527,154Q527,125 551.5,108Q576,91 605,101Q730,143 805,247Q880,351 880,480Q880,498 878.5,516.5Q877,535 873,557Q868,586 843.5,598.5Q819,611 790,600Q771,593 760.5,574.5Q750,556 754,536Q757,519 758.5,506Q760,493 760,480Z"/>
 
   </group>
+
+  <!-- disky-shizuku badge: own design (Shizuku's launcher icon may not be reused), sits in the ring gap -->
+  <path
+      android:fillColor="@android:color/white"
+      android:fillAlpha="0.9"
+      android:pathData="M627,608m-50,0a50,50 0,1 1,100 0a50,50 0,1 1,-100 0"/>
+  <path
+      android:fillColor="@color/ic_launcher_background"
+      android:pathData="M640,566L603,616L625,616L614,652L652,600L630,600Z"/>
 </vector>

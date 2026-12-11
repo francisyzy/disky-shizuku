@@ -1,1 +1,1 @@
-A filesystem analyzer that can show you the usage of your storage!
+disky fork that also sees Android/data and obb (needs the Shizuku app)

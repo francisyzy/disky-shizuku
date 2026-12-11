@@ -126,9 +126,11 @@ class RecyclerViewAdapter(private var mContext: Context, private val folders: Li
                             setImage(R.drawable.icon_android)
                         }
                         StorageType.APP_CACHE_EXTERNAL -> {
+                            setMenu(R.menu.context_appcache_menu, leaf)
                             setImage(R.drawable.icon_sd)
                         }
                         StorageType.APP_CACHE -> {
+                            setMenu(R.menu.context_appcache_menu, leaf)
                             setImage(R.drawable.icon_cache)
                         }
                         StorageType.APP_EXTERNAL_FILES -> {
@@ -303,6 +305,9 @@ class RecyclerViewAdapter(private var mContext: Context, private val folders: Li
                 popup.setOnMenuItemClickListener(this)
                 popup.menuInflater.inflate(menu, popup.menu)
                 popup.menu.findItem(R.id.action_file_delete)?.setVisible(popupMenuEnableDeletion)
+                // internal cache can't be cleared from here (pm clear --cache-only hangs), only external
+                popup.menu.findItem(R.id.action_appcache_clear)?.setVisible(
+                    leafItem!!.storageType == StorageType.APP_CACHE_EXTERNAL && ShizukuDeepScan.isReady())
                 popup.menu.findItem(R.id.action_file_copy_downloads)?.setVisible(
                     ShizukuDeepScan.canCopy(leafItem!!.getParentPath()))
                 popup.setForceShowIcon(true)
@@ -343,6 +348,14 @@ class RecyclerViewAdapter(private var mContext: Context, private val folders: Li
                 }
                 R.id.action_file_copy_downloads -> {
                     ShizukuDeepScan.copyToDownloads(mContext, leafItem!!.getParentPath())
+                    true
+                }
+                R.id.action_appcache_clear -> {
+                    leafItem!!.parent?.name?.let { ShizukuDeepScan.clearExternalCache(mContext, it) }
+                    true
+                }
+                R.id.action_appcache_settings -> {
+                    leafItem!!.parent?.name?.let { startAppSettings(it, mContext) }
                     true
                 }
                 R.id.action_appexternal_help -> {

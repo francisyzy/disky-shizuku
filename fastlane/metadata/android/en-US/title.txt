@@ -1,1 +1,1 @@
-disky - Find your biggest diskspace thieves!
+disky+ - storage analyzer with Android/data deep scan

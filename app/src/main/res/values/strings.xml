@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">disky shizuku</string>
+    <string name="app_name" translatable="false">disky+</string>
     <string name="apppackage_size_app" translatable="false">Apk</string>
     <string name="apppackage_size_data">Userdata</string>
     <string name="apppackage_size_externalcache">External Cache</string>
@@ -53,7 +53,7 @@
     <string name="uicontext_folder_rootdir">You are in the root-directory.</string>
     <string name="uicontext_folder_app">Currently, you are looking at %1$s. It uses %2$s.</string>
     <string name="uicontext_folder_appcollection">This lists all your installed apps, %1$d in total. They use %2$s.</string>
-    <string name="uicontext_folder_folder">You choose the %1$s folder. Its content uses %2$s of your storage.</string>
+    <string name="uicontext_folder_folder">You choose the %1$s folder. Its content uses %2$s of your storage.\n%3$s</string>
     <string name="select_storage">Select Storage</string>
     <string name="used">Used:</string>
     <string name="calculating">Calculating…</string>
@@ -114,4 +114,11 @@
     <string name="faq_label_appdata">Why can\'t I see what is inside an app\'s \"data\"?</string>
     <string name="app_external_files">Files in Android/data and obb</string>
     <string name="help_app_external_files_description">This app also keeps files in Android/data/&lt;app&gt; and Android/obb/&lt;app&gt;. Android counts them in the app\'s size (that is why system settings shows a bigger number), but disky lists them in the folder tree under Android › data / obb, where you can open, copy or delete them. Tap the row to jump there.\n\nSo they are not added again here, to keep the totals right.</string>
+    <string name="contextmenu_clear_cache">Clear cache</string>
+    <string name="contextmenu_clear_cache_settings">Clear in app settings</string>
+    <string name="cache_cleared">Cache cleared</string>
+    <string name="cache_clear_failed">Could not clear cache. Is Shizuku running?</string>
+    <string name="about_credits" translatable="false">disky: Felix Nüsse\nShizuku features: francisyzy</string>
+    <string name="warning_shizuku_missing">Android/data and obb are not scanned. Start Shizuku and grant access for the deep scan.</string>
+    <string name="warning_shizuku_button">Set up</string>
 </resources>

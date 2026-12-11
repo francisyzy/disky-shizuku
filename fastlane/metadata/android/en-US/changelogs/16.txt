@@ -1,0 +1,6 @@
+First disky+ release (based on disky 2.2.0):
+- Optional deep scan (via the Shizuku app) of Android/data and Android/obb
+- Delete and "Copy to Downloads" for those files
+- Per-app row linking to its Android/data folder; no double counting
+- Clear an app's external cache; link to app settings for internal cache
+- Tap a file to open its menu; folder path shown in the header

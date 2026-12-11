@@ -1,3 +1,11 @@
+disky+ is a fork of disky by Felix Nüsse. It adds an optional <b>deep scan</b>: Android 11+ hides Android/data and Android/obb from normal apps, so their files (game downloads, camera originals, offline media) are invisible to most storage analyzers. disky+ can list them, delete them, or copy them to Downloads.
+
+<b>Requires Shizuku for the deep scan</b>
+The deep scan works through <a href="https://shizuku.rikka.app/">Shizuku</a>, a separate free app. Install Shizuku (F-Droid, GitHub or Play Store), start it (wireless debugging, ADB or root), then open disky+ and allow access. Without Shizuku, disky+ works like the original disky; if you don't plan to use Shizuku, just install the original <a href="https://f-droid.org/packages/de.felixnuesse.disky">disky</a>.
+
+<b>Limitation</b>
+Each app's private storage (/data/data) is still only shown as a total. Only root can look inside it.
+
 disky can analyze your device and show your data split by directory. Apps are also included, so you get the full picture of what uses your storage.
 
 <b>Fast</b>

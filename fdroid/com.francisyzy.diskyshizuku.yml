@@ -1,0 +1,26 @@
+Categories:
+  - System
+License: GPL-3.0-only
+AuthorName: francisyzy
+SourceCode: https://github.com/francisyzy/disky-shizuku
+IssueTracker: https://github.com/francisyzy/disky-shizuku/issues
+WebSite: https://blog.francisyzy.com/disky-plus/
+Changelog: https://github.com/francisyzy/disky-shizuku/releases
+
+AutoName: disky+
+
+RepoType: git
+Repo: https://github.com/francisyzy/disky-shizuku.git
+
+Builds:
+  - versionName: 2.2.0-shizuku.1
+    versionCode: 16
+    commit: v2.2.0-shizuku.1
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v.*-shizuku\..*$
+CurrentVersion: 2.2.0-shizuku.1
+CurrentVersionCode: 16

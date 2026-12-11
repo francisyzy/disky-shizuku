@@ -31,30 +31,6 @@
         <!-- Bottom sheet contents -->
 
         <TextView
-            android:id="@+id/donateLabel"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            android:padding="4dp"
-            android:text="@string/donate_message"
-            app:layout_constraintEnd_toStartOf="@+id/donateButton"
-            app:layout_constraintHorizontal_bias="1.0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/donateButton" />
-
-        <Button
-            android:id="@+id/donateButton"
-            style="@style/BottomSheetButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@string/donate_button"
-            app:icon="@drawable/icon_favorite"
-            app:iconTint="#E30C0C"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/sortorderDropdown" />
-
-        <TextView
             android:id="@+id/faqLabel"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -72,8 +48,8 @@
             android:layout_marginTop="16dp"
             android:text="@string/faq"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/donateButton"
-            app:layout_constraintTop_toBottomOf="@+id/donateButton" />
+            app:layout_constraintStart_toStartOf="@+id/aboutButton"
+            app:layout_constraintTop_toBottomOf="@+id/sortorderDropdown" />
 
         <TextView
             android:id="@+id/aboutLabel"
@@ -88,12 +64,11 @@
         <Button
             android:id="@+id/aboutButton"
             style="@style/BottomSheetButton"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/about"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/faqButton"
             app:layout_constraintTop_toBottomOf="@+id/faqButton" />
 
 

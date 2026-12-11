@@ -41,12 +41,6 @@ class BottomSheet(): BottomSheetDialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.donateButton.setOnClickListener {
-            val i = Intent(Intent.ACTION_VIEW)
-            i.setData(Uri.parse("https://felixnuesse.de/donate"))
-            startActivity(i)
-        }
-
         binding.faqButton.setOnClickListener {
             startActivity(Intent(this.context, FAQActivity::class.java))
         }

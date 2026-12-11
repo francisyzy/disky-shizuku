@@ -35,15 +35,11 @@ class AboutActivity : AppCompatActivity() {
         binding.version.text = BuildConfig.VERSION_NAME
 
         binding.help.setOnClickListener {
-            openURL("https://github.com/newhinton/Disky/issues")
-        }
-
-        binding.donate.setOnClickListener {
-            openURL("https://felixnuesse.de/donate")
+            openURL("https://github.com/francisyzy/disky-shizuku/issues")
         }
 
         binding.copyright.setOnClickListener {
-            openURL("https://github.com/newhinton/Disky/blob/master/LICENCE")
+            openURL("https://github.com/francisyzy/disky-shizuku/blob/master/LICENCE")
         }
 
         binding.copyright.text = this.getString(R.string.copyright, Calendar.getInstance().get(

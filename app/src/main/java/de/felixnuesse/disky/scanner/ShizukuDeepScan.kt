@@ -117,6 +117,26 @@ object ShizukuDeepScan {
         }.start()
     }
 
+    /** Empties Android/data/<pkg>/cache as the shell user, then asks for a rescan. */
+    fun clearExternalCache(context: Context, pkg: String) {
+        val app = context.applicationContext
+        val main = Handler(Looper.getMainLooper())
+        val dir = Environment.getExternalStorageDirectory().absolutePath + "/Android/data/" + pkg + "/cache"
+        Thread {
+            val ok = isReady() && !pkg.contains('/') && try {
+                newProcess(arrayOf("sh", "-c", "cd \"$1\" && rm -rf -- * .[!.]* ..?*; true", "sh", dir)).waitFor() == 0
+            } catch (e: Exception) {
+                Timber.tag(tag()).e(e, "Clearing $dir failed")
+                false
+            }
+            main.post {
+                Toast.makeText(app, if (ok) R.string.cache_cleared else R.string.cache_clear_failed, Toast.LENGTH_SHORT).show()
+                if (ok) androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(app)
+                    .sendBroadcast(android.content.Intent(de.felixnuesse.disky.background.ScanService.SCAN_REFRESH_REQUESTED))
+            }
+        }.start()
+    }
+
     private fun branchAt(start: StoragePrototype, names: List<String>): StoragePrototype {
         var node = start
         for (n in names) {
